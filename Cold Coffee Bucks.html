@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cold Coffee Bucks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5efe6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4b2e2e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .item h3 {
+      margin: 0 0 5px 0;
+    }
+    .qty {
+      width: 60px;
+      padding: 5px;
+      margin-right: 10px;
+    }
+    button {
+      background: #4b2e2e;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3a2222;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>☕ Cold Coffee Bucks</h1>
+  <p>Fresh. Chilled. Delivered in Your Society</p>
+</header>
+
+<div class="container">
+
+  <div class="item">
+    <h3>Classic Cold Coffee</h3>
+    <p>Price: ₹60</p>
+    <input type="number" id="qty1" class="qty" min="1" value="1"> Qty
+    <br><br>
+    <button onclick="order('Classic Cold Coffee', 60, 'qty1')">Order Now</button>
+  </div>
+
+  <div class="item">
+    <h3>Chocolate Cold Coffee</h3>
+    <p>Price: ₹80</p>
+    <input type="number" id="qty2" class="qty" min="1" value="1"> Qty
+    <br><br>
+    <button onclick="order('Chocolate Cold Coffee', 80, 'qty2')">Order Now</button>
+  </div>
+
+  <div class="item">
+    <h3>Caramel Cold Coffee</h3>
+    <p>Price: ₹90</p>
+    <input type="number" id="qty3" class="qty" min="1" value="1"> Qty
+    <br><br>
+    <button onclick="order('Caramel Cold Coffee', 90, 'qty3')">Order Now</button>
+  </div>
+
+</div>
+
+<footer>
+  <p>Order directly & get it fresh ☕</p>
+</footer>
+
+<script>
+  function order(item, price, qtyId) {
+    const phoneNumber = "8527600787"; 
+    const qty = document.getElementById(qtyId).value;
+    const total = price * qty;
+    const message = `Hello! I want to order ${qty} ${item}(s). Total = ₹${total}. From Cold Coffee Bucks.`;
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
